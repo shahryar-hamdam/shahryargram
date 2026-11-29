@@ -7,178 +7,81 @@
 <title>شهریارگرام</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,sans-serif;
-background:#edf2f8;
-color:#172033;
-}
-header{
-background:linear-gradient(135deg,#1677ff,#0754c7);
-color:white;
-padding:22px 15px;
-text-align:center;
-}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;font-size:14px}
+body{margin:0;background:#edf2f8;color:#172033;font-family:Tahoma,sans-serif}
+header{background:linear-gradient(135deg,#1677ff,#0754c7);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0}
 .container{max-width:650px;margin:auto;padding:15px}
-.card{
-background:white;
-padding:16px;
-border-radius:18px;
-margin-top:15px;
-box-shadow:0 4px 15px #0001;
-}
-input,textarea{
-width:100%;
-border:1px solid #dce3ed;
-padding:13px;
-border-radius:12px;
-font-family:Tahoma;
-font-size:15px;
-margin-top:10px;
-}
-textarea{resize:vertical;min-height:75px}
-button{
-background:#1677ff;
-color:white;
-border:0;
-border-radius:12px;
-padding:12px 18px;
-font-family:Tahoma;
-font-size:15px;
-cursor:pointer;
-}
-button:active{opacity:.7}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-.delete{background:#e54848}
-.messages{
-min-height:200px;
-max-height:55vh;
-overflow-y:auto;
-}
-.msg{
-background:#e9f2ff;
-padding:12px;
-border-radius:14px;
-margin:12px 0;
-overflow-wrap:anywhere;
-}
-.msghead{
-font-weight:bold;
-color:#0754c7;
-margin-bottom:7px;
-}
-.time{
-font-size:11px;
-color:#777;
-margin-top:8px;
-}
-.empty{
-text-align:center;
-padding:35px 10px;
-color:#888;
-}
-footer{
-text-align:center;
-padding:25px;
-color:#777;
-font-size:12px;
-}
+.card{background:white;padding:16px;border-radius:16px;margin-top:15px;box-shadow:0 3px 12px #0001}
+input,textarea{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:10px;font:15px Tahoma;margin-top:10px}
+button{background:#1677ff;color:white;border:0;border-radius:10px;padding:12px 18px;font:15px Tahoma;cursor:pointer}
+.messages{margin-top:15px}
+.message{background:#f0f5ff;padding:12px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+.name{font-weight:bold;color:#0754c7;margin-bottom:7px}
+.time{font-size:11px;color:#777;margin-top:8px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>💙 شهریارگرام</h1>
-<p>یک فضای دوستانه برای گفتگو و ارتباط</p>
+<h1>شهریارگرام 🌹</h1>
+<p>یک فضای ساده برای گفتگو و ارتباط دوستان</p>
 </header>
-
 <div class="container">
-
 <div class="card">
-<h3>🌹 به شهریارگرام خوش آمدی</h3>
-<input id="name" placeholder="نام شما">
+<h3>نام شما</h3>
+<input id="username" placeholder="نام خود را بنویسید">
 </div>
-
 <div class="card">
-<h3>💬 گفتگوی من</h3>
-
+<h3>گفتگوی من</h3>
 <div id="messages" class="messages"></div>
-
-<textarea id="text" placeholder="پیامت را بنویس..."></textarea>
-
-<div class="actions">
-<button onclick="send()">ارسال پیام</button>
-<button class="delete" onclick="clearChat()">پاک کردن پیام‌ها</button>
+<textarea id="message" placeholder="پیام خود را بنویسید"></textarea>
+<button onclick="sendMessage()">ارسال پیام</button>
 </div>
 </div>
-
-</div>
-
-<footer>
-شهریارگرام ❤️
-<br>
-ساخته شده برای ارتباط دوستان
-</footer>
-
 <script>
-const nameBox=document.getElementById('name');
-const textBox=document.getElementById('text');
-const messages=document.getElementById('messages');
+const nameBox=document.getElementById("username");
+const messageBox=document.getElementById("message");
+const messagesBox=document.getElementById("messages");
 
-nameBox.value=localStorage.getItem('sh_name')||'';
-nameBox.addEventListener('input',()=>{
-localStorage.setItem('sh_name',nameBox.value);
+nameBox.value=localStorage.getItem("shahryar_name")||"";
+nameBox.addEventListener("input",()=>{
+localStorage.setItem("shahryar_name",nameBox.value);
 });
 
-let saved=JSON.parse(localStorage.getItem('sh_messages')||'[]');
+let messages=JSON.parse(localStorage.getItem("shahryar_messages")||"[]");
 
-function render(){
-messages.innerHTML='';
-if(saved.length===0){
-messages.innerHTML='<div class="empty">هنوز پیامی نوشته نشده 🌷</div>';
-return;
-}
-saved.forEach(m=>{
-let d=document.createElement('div');
-d.className='msg';
-let h=document.createElement('div');
-h.className='msghead';
-h.textContent=m.name;
-let b=document.createElement('div');
-b.textContent=m.text;
-let t=document.createElement('div');
-t.className='time';
-t.textContent=m.time;
-d.append(h,b,t);
-messages.appendChild(d);
+function showMessages(){
+messagesBox.innerHTML="";
+messages.forEach(item=>{
+const div=document.createElement("div");
+div.className="message";
+const name=document.createElement("div");
+name.className="name";
+name.textContent=item.name;
+const text=document.createElement("div");
+text.textContent=item.text;
+const time=document.createElement("div");
+time.className="time";
+time.textContent=item.time;
+div.append(name,text,time);
+messagesBox.appendChild(div);
 });
-messages.scrollTop=messages.scrollHeight;
 }
 
-function send(){
-let n=nameBox.value.trim()||'دوست';
-let t=textBox.value.trim();
-if(!t)return;
-let now=new Date();
-let time=now.toLocaleDateString('fa-IR')+' '+now.toLocaleTimeString('fa-IR');
-saved.push({name:n,text:t,time:time});
-localStorage.setItem('sh_messages',JSON.stringify(saved));
-textBox.value='';
-render();
+function sendMessage(){
+const name=nameBox.value.trim();
+const text=messageBox.value.trim();
+if(!name){alert("اول نام خود را بنویسید");return;}
+if(!text){alert("پیام خود را بنویسید");return;}
+messages.push({
+name:name,
+text:text,
+time:new Date().toLocaleString("fa-IR")
+});
+localStorage.setItem("shahryar_messages",JSON.stringify(messages));
+messageBox.value="";
+showMessages();
 }
-
-function clearChat(){
-if(!confirm('همه پیام‌ها پاک شوند؟'))return;
-saved=[];
-localStorage.setItem('sh_messages',JSON.stringify(saved));
-render();
-}
-
-render();
+showMessages();
 </script>
-
 </body>
 </html>
